@@ -1,0 +1,13 @@
+// Edit this file to update the website. No build step required.
+const CONFIG={formUrl:''}; // Paste your public Google Forms responder URL here.
+const PHASES=[
+['Getting Started','Your first steps into Chinese streaming sites.',[['Download Links',['Android Download Links','iOS Download Links']],['Access China App Store',['China App Store Guide']],['Sign Up WeChat',['Mobile Registration Guide']],['QQ Music',['Download & Installation','Log In Using WeChat']],['Kugou Music',['Download & Installation','Log In Using WeChat']],['Kuwo Music',['Download & Installation','Log In Using WeChat']],['NetEase Cloud Music',['Download & Installation','Account Login']]]],
+['Support Chenle','Learn to support Chenle on music platforms.',[['QQ Music Tips',['Clear Cache','Edit Playlist']],['Follow Chenle on NetEase',['Follow Artist Guide']],['Collect 云贝',['Yunbei Guide']],['Collect 心动值',['Xindong Guide']]]],
+['Charts & Voting','Make every point count.',[['TME Uni Chart',['Access Chart Points','Task 1','Task 2','Task 3','Task 4','Task 5']],['打歌2026',['Access Voting Page','Collect Points']],['Star Dream Power Station',['Introduction','Task 1','Task 2','Task 3','Task 4']]]],
+['Chinese Video Platforms','Discover more ways to support Chenle.',[['Bilibili Account Setup',['Download Links','Website Registration','Mobile Registration']],['Support Chenle on Bilibili',['Follow Chenle','Website Support Guide','Mobile Support Guide']]]],
+['Global Streaming','Support Chenle wherever you are.',[['Stationhead',['Log In','Streaming Guide']],['SoundCloud',['Log In','Follow & Support Chenle','Streaming Guide']],['iTunes',['Purchase Songs & Albums on Windows']],['YouTube',["Streaming Do's & Don'ts"]]]]];
+const CATEGORIES=[['Music & Streaming',['QQ Music','Kugou Music','Kuwo Music','NetEase Cloud Music','Stationhead','SoundCloud','iTunes','YouTube','Spotify']],['Voting & Charts',['Birthday Voting','TME Uni Chart','打歌2026','Star Dream Power Station','Other Voting Events']],['Social Media',['Weibo','Douyin','Bilibili','Other Social Platforms']],['Support Projects',['Birthday Projects','Comeback Support','Special Campaigns','Project Archive']]];
+const DESTINATIONS={'QQ Music':[[0,3],[1,0],[2,2]],'Kugou Music':[[0,4]],'Kuwo Music':[[0,5]],'NetEase Cloud Music':[[0,6],[1,1],[1,2],[1,3]],'Stationhead':[[4,0]],'SoundCloud':[[4,1]],'iTunes':[[4,2]],'YouTube':[[4,3]],'TME Uni Chart':[[2,0]],'打歌2026':[[2,1]],'Star Dream Power Station':[[2,2]],'Bilibili':[[3,0],[3,1]]};
+// Keys are zero-based phase-section indexes. Each nested array contains images for one tutorial topic.
+// Example: '0-0': [['assets/android-1.png'], ['assets/ios-1.png']]
+const GUIDES={};
