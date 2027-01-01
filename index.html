@@ -11,421 +11,254 @@
         href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Poppins:wght@400;500;600;700&display=swap"
         rel="stylesheet">
     <link rel="icon" type="image/png" href="assets/branding/LOGO1.png">
-    <style>
-        :root {
-            --navy: #285371;
-            --blue: #D9ECF8;
-            --sky: #A6D4ED;
-            --lime: #E0EDAD;
-            --peach: #F5DDC7;
-            --white: #FAFBFC
-        }
-
-        * {
-            box-sizing: border-box
-        }
-
-        body {
-            margin: 0;
-            background: var(--white);
-            color: var(--navy);
-            font: 400 16px/1.6 'Lato', sans-serif
-        }
-
-        a {
-            color: inherit
-        }
-
-        header {
-            position: sticky;
-            top: 0;
-            background: var(--white);
-            z-index: 5;
-            border-bottom: 1px solid #cbdde8
-        }
-
-        nav {
-            max-width: 1150px;
-            margin: auto;
-            padding: 14px 22px;
-            display: flex;
-            align-items: center;
-            gap: 20px;
-            flex-wrap: wrap
-        }
-
-        nav a {
-            font-family: 'Poppins', sans-serif;
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: 500;
-        }
-
-        nav .brand {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-right: auto;
-        }
-
-        .brand-logo {
-            width: 48px;
-            height: 48px;
-            object-fit: contain;
-            flex-shrink: 0;
-        }
-
-        .brand-name {
-            font-size: 22px;
-            font-weight: 600;
-        }
-
-        .nav-group {
-            position: relative;
-            padding: 0;
-            border: none;
-        }
-
-        .nav-group>summary {
-            font-family: 'Poppins', sans-serif;
-            font-size: 14px;
-            font-weight: 500;
-            cursor: pointer;
-            white-space: nowrap;
-        }
-
-        .nav-dropdown {
-            position: absolute;
-            top: calc(100% + 12px);
-            right: 0;
-            min-width: 240px;
-            padding: 8px;
-            background: var(--white);
-            border: 1px solid #D9ECF8;
-            border-radius: 16px;
-            box-shadow: 0 8px 24px #28537120;
-            z-index: 10;
-        }
-
-        .nav-dropdown a {
-            display: block;
-            padding: 12px 14px;
-            border-radius: 10px;
-        }
-
-        .nav-dropdown a:hover {
-            background: var(--blue);
-        }
-
-        main {
-            max-width: 1150px;
-            margin: auto;
-            padding: 24px
-        }
-
-        h1,
-        h2,
-        h3 {
-            font-family: 'Poppins', sans-serif;
-            line-height: 1.2;
-            font-weight: 600;
-        }
-
-        h1 {
-            font-size: clamp(34px, 6vw, 68px);
-            margin: 12px 0;
-            font-weight: 700;
-        }
-
-        h2 {
-            font-size: clamp(24px, 4vw, 36px)
-        }
-
-        section {
-            margin: 36px 0
-        }
-
-        .hero {
-            padding: clamp(25px, 6vw, 75px);
-            border-radius: 32px;
-            background: radial-gradient(ellipse at 95% 0%, #e0edad 0, transparent 45%), var(--blue)
-        }
-
-        .eyebrow {
-            font-family: 'Lato', sans-serif;
-            letter-spacing: 2px;
-            font-size: 12px;
-            font-weight: 700
-        }
-
-        .btn {
-            display: inline-block;
-            background: var(--navy);
-            color: white;
-            padding: 12px 22px;
-            border-radius: 999px;
-            text-decoration: none;
-            border: 0;
-            font-family: 'Poppins', sans-serif;
-            font-size: 14px;
-            font-weight: 500;
-            line-height: 1.6;
-            cursor: pointer;
-            margin: 5px 4px 5px 0
-        }
-
-        .secondary {
-            background: white;
-            color: var(--navy);
-            border: 1px solid var(--navy)
-        }
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
-            gap: 16px
-        }
-
-        .card {
-            display: block;
-            padding: 24px;
-            border-radius: 24px;
-            background: var(--blue);
-            text-decoration: none;
-            transition: transform .2s, box-shadow .2s;
-            overflow-wrap: anywhere
-        }
-
-        .card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 24px #28537120
-        }
-
-        .card h3 {
-            margin: 12px 0
-        }
-
-        .card p {
-            margin: 8px 0
-        }
-
-        .num {
-            display: inline-grid;
-            place-items: center;
-            background: var(--navy);
-            color: white;
-            border-radius: 15px;
-            width: 48px;
-            height: 48px;
-            font-weight: 700
-        }
-
-        .panel {
-            background: white;
-            border: 1px solid #dbe7ee;
-            border-radius: 22px;
-            padding: 24px;
-            margin: 16px 0
-        }
-
-        .muted {
-            color: #526878
-        }
-
-        .crumb {
-            font-size: 14px
-        }
-
-        .route {
-            width: 100%;
-            height: auto;
-            display: block
-        }
-
-        footer {
-            background: var(--navy);
-            color: white;
-            padding: 32px 24px;
-            text-align: center
-        }
-
-        input,
-        select,
-        textarea {
-            font: inherit;
-            width: 100%;
-            padding: 12px;
-            border: 1px solid #a6c4d5;
-            border-radius: 10px;
-            background: white;
-            color: var(--navy)
-        }
-
-        label {
-            display: block;
-            margin: 12px 0
-        }
-
-        details {
-            padding: 14px;
-            border-bottom: 1px solid #dbe7ee
-        }
-
-        summary {
-            cursor: pointer;
-            font-weight: 600
-        }
-
-        a:focus-visible,
-        button:focus-visible {
-            outline: 3px solid #927239;
-            outline-offset: 4px
-        }
-
-        .slides img {
-            max-width: 100%;
-            display: block;
-            margin: 16px auto;
-            border-radius: 12px
-        }
-
-        .tag {
-            font-size: 12px;
-            letter-spacing: 1px;
-            text-transform: uppercase
-        }
-
-        @media(max-width:600px) {
-            main {
-                padding: 14px
-            }
-
-            nav {
-                gap: 12px;
-                padding: 12px
-            }
-
-            nav .brand {
-                width: 100%
-            }
-
-            nav a {
-                font-size: 14px
-            }
-
-            .hero {
-                border-radius: 22px
-            }
-
-            .card {
-                padding: 20px
-            }
-        }
-
-        @media(prefers-reduced-motion:reduce) {
-            * {
-                transition: none !important
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
+
     <header>
         <nav aria-label="Main navigation">
+
+            <!-- Brand -->
             <a class="brand" href="#/">
                 <img class="brand-logo" src="assets/branding/LOGO1.png" alt="">
                 <span class="brand-name">CHENLE MAP</span>
             </a>
 
-            <details class="nav-group" name="main-navigation">
-                <summary>Guides</summary>
+            <!-- Navigation Menu -->
+            <div class="nav-links" id="main-navigation">
 
-                <div class="nav-dropdown">
-                    <a href="#/series">Guide Series</a>
-                    <a href="#/downloads">Download Center</a>
-                </div>
-            </details>
-            <details class="nav-group">
-                <summary>Explore</summary>
+                <!-- Explore -->
+                <details class="nav-group">
+                    <summary>
+                        <span>Explore</span>
+                        <svg class="nav-chevron" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="m6 9 6 6 6-6" />
+                        </svg>
+                    </summary>
 
-                <div class="nav-dropdown">
-                    <a href="#/explore">Explore the Map</a>
-                    <a href="#/category/0">Music &amp; Streaming</a>
-                    <a href="#/category/1">Voting &amp; Charts</a>
-                    <a href="#/category/2">Social Media</a>
-                    <a href="#/category/3">Support Projects</a>
-                </div>
-            </details>
-            <details class="nav-group">
+                    <div class="nav-dropdown">
+                        <a href="#/explore">Explore the Map</a>
+                        <a href="#/category/0">Music &amp; Streaming</a>
+                        <a href="#/category/1">Voting &amp; Charts</a>
+                        <a href="#/category/2">Social Media</a>
+                        <a href="#/category/3">Support Projects</a>
+                    </div>
+                </details>
 
-                <summary>About</summary>
+                <!-- Guides -->
+                <details class="nav-group">
+                    <summary>
+                        <span>Guides</span>
+                        <svg class="nav-chevron" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="m6 9 6 6 6-6" />
+                        </svg>
+                    </summary>
 
-                <div class="nav-dropdown">
-                    <a href="#/chenle">Discover Chenle</a>
-                    <a href="#/about">About CHENLE MAP</a>
-                    <a href="#/help">Help Center</a>
-                    <a href="#/mailbox">Journey Mailbox</a>
-                </div>
-            </details>
+                    <div class="nav-dropdown">
+                        <a href="#/series">Guide Series</a>
+                        <a href="#/downloads">Download Center</a>
+                    </div>
+                </details>
+
+                <!-- About -->
+                <details class="nav-group">
+                    <summary>
+                        <span>About</span>
+                        <svg class="nav-chevron" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="m6 9 6 6 6-6" />
+                        </svg>
+                    </summary>
+
+                    <div class="nav-dropdown">
+                        <a href="#/chenle">Discover Chenle</a>
+                        <a href="#/about">About CHENLE MAP</a>
+                        <a href="#/help">Help Center</a>
+                        <a href="#/mailbox">Journey Mailbox</a>
+                    </div>
+                </details>
+
+            </div>
+
+            <!-- Search -->
             <a class="nav-search" href="#/search" aria-label="Search" title="Search">
+
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
                     aria-hidden="true">
                     <circle cx="11" cy="11" r="8" />
                     <path d="m21 21-4.35-4.35" />
                 </svg>
+
             </a>
+
+
+            <!-- Mobile Hamburger -->
+            <button class="nav-toggle" type="button" aria-label="Open navigation" aria-controls="main-navigation"
+                aria-expanded="false">
+
+                <!-- Hamburger Icon -->
+                <svg class="icon-menu" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">
+                    <path d="M4 6h16" />
+                    <path d="M4 12h16" />
+                    <path d="M4 18h16" />
+                </svg>
+
+                <!-- Close Icon -->
+                <svg class="icon-close" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">
+                    <path d="M18 6 6 18" />
+                    <path d="m6 6 12 12" />
+                </svg>
+
+            </button>
+
+
         </nav>
     </header>
+
     <main id="app"></main>
-    <footer><strong>Every Little Step Matters.</strong>
-        <p>Made by Lilsuns, for Lilsuns.</p><a href="#/mailbox">Journey Mailbox</a> · <a href="#/downloads">Download
-            Center</a> · <a href="#/soundtrack">Journey Soundtrack</a>
+
+    <footer>
+
+        <strong>Every Little Step Matters.</strong>
+
+        <p>Made by Lilsuns, for Lilsuns.</p>
+
+        <div class="footer-links">
+
+            <a href="#/" class="footer-home">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">
+                    <path d="m3 10 9-7 9 7v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                    <path d="M9 21v-8h6v8" />
+                </svg>
+                <span>Home</span>
+            </a>
+
+            <a href="#/mailbox">Journey Mailbox</a>
+
+            <a href="#/downloads">Download Center</a>
+
+            <a href="#/soundtrack">Journey Soundtrack</a>
+
+        </div>
+
     </footer>
+
     <script src="content.js"></script>
     <script>
-        const app = document.querySelector('#app'); const colors = ['#D9ECF8', '#E0EDAD', '#F5DDC7', '#A6D4ED']; const esc = x => String(x ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); const link = (url, label, cls = 'btn') => `<a class="${cls}" href="${esc(url)}">${esc(label)}</a>`; const card = (title, desc, url, i = 0, num = '') => `<a class="card" style="background:${colors[i % 4]}" href="${esc(url)}">${num ? `<span class="num">${esc(num)}</span>` : ''}<h3>${esc(title)}</h3><p>${esc(desc)}</p><strong>Explore →</strong></a>`; const grid = x => `<div class="grid">${x.join('')}</div>`; const phaseCards = () => grid(PHASES.map((p, i) => card(p[0], p[1], `#/phase/${i}`, i, '0' + (i + 1)))); const catCards = () => grid(CATEGORIES.map((c, i) => card(c[0], 'Find guides and resources.', `#/category/${i}`, i))); const sectionCards = (p) => grid(PHASES[p][2].map((s, i) => card(s[0], s[1].join(' · '), `#/section/${p}/${i}`, i))); const all = () => PHASES.flatMap((p, i) => p[2].map((s, j) => ({ title: s[0], topics: s[1], url: `#/section/${i}/${j}`, p: i, j }))); const crumb = (s) => `<p class="crumb"><a href="#/">Home</a> / ${s}</p>`; const heading = (t, d = '') => `<h1>${esc(t)}</h1><p class="muted">${esc(d)}</p>`; const pending = () => '<p class="tag">Planned · Content not yet published</p>'; const route = () => `<svg class="route" viewBox="0 0 600 100" role="img" aria-label="Five journey checkpoints"><path d="M50 65 Q110 0 175 45 T300 65 T425 45 T550 65" fill="none" stroke="#285371" stroke-dasharray="5 6" stroke-width="2"/>${[50, 175, 300, 425, 550].map((x, i) => `<a href="#/phase/${i}"><circle cx="${x}" cy="${i % 2 ? 45 : 65}" r="22" fill="${colors[i % 4]}" stroke="#285371"/><text x="${x}" y="${i % 2 ? 50 : 70}" text-anchor="middle" fill="#285371" font-size="14">0${i + 1}</text></a>`).join('')}</svg>`;
-        function render() { const [v, a, b] = (location.hash.slice(2) || '').split('/'); let h = ''; if (!v) { h = `<div class="hero"><span class="eyebrow">ONE MAP, MANY DESTINATIONS</span><h1>Your Journey<br>Starts Here.</h1><p>Every little step makes a difference. Explore, learn and support Chenle together.</p>${link('#/phase/0', 'Start Your Journey')}${link('#/explore', 'Explore the Map', 'btn secondary')}</div><section><h2>Five Phases, One Journey.</h2>${route()}${phaseCards()}</section><section><h2>Choose Your Destination</h2>${catCards()}</section><section><h2>What's Happening Now?</h2>${card('Birthday Voting', 'Campaign hub · dates to be confirmed', '#/destination/Birthday%20Voting', 2)}</section><section><h2>Guide Previews</h2>${grid(all().slice(0, 3).map((s, i) => card(s.title, 'Planned guide', s.url, i)))}</section><section class="panel"><h2>Lost along the way?</h2>${link('#/mailbox', 'Journey Mailbox')}${link('#/soundtrack', 'Journey Soundtrack', 'btn secondary')}</section>` } else if (v === 'series') { h = heading('Guide Series', 'Five phases, one journey.') + route() + phaseCards() } else if (v === 'phase' && PHASES[a]) { let p = PHASES[a]; h = crumb('<a href="#/series">Guide Series</a>') + heading('Phase 0' + (+a + 1) + ' — ' + p[0], p[1]) + sectionCards(+a) + (a > 0 ? link('#/phase/' + (+a - 1), '← Previous Phase', 'btn secondary') : '') + (+a < 4 ? link('#/phase/' + (+a + 1), 'Next Phase →') : '') } else if (v === 'section' && PHASES[a]?.[2]?.[b]) { let s = PHASES[a][2][b], key = a + '-' + b, data = GUIDES[key]; h = crumb(`<a href="#/phase/${a}">Phase 0${+a + 1}</a>`) + heading(s[0]) + (!data ? pending() : '') + s[1].map((t, i) => `<details open><summary>${esc(t)}</summary><div class="slides">${data?.[i]?.length ? data[i].map(src => `<img src="${esc(src)}" alt="${esc(t)} tutorial slide" loading="lazy">`).join('') : '<p>Guide materials will be added here.</p>'}</div></details>`).join('') + link('#/mailbox', 'Report an Issue', 'btn secondary') + (+b > 0 ? link(`#/section/${a}/${+b - 1}`, '← Previous', 'btn secondary') : '') + (+b < PHASES[a][2].length - 1 ? link(`#/section/${a}/${+b + 1}`, 'Next Section →') : '') } else if (v === 'explore') { h = heading('Explore the Map', 'Choose a destination.') + catCards() + link('#/downloads', 'Download Center') } else if (v === 'category' && CATEGORIES[a]) { let c = CATEGORIES[a]; h = heading(c[0]) + grid(c[1].map((n, i) => card(n, 'Explore resources', `#/destination/${encodeURIComponent(n)}`, i))) } else if (v === 'destination') { let n = decodeURIComponent(a || ''); let matches = (DESTINATIONS[n] || []).map(([p, j]) => ({ title: PHASES[p][2][j][0], url: `#/section/${p}/${j}` })); h = heading(n) + (matches.length ? grid(matches.map((s, i) => card(s.title, 'Guide series', s.url, i))) : pending() + '<p>New resources will be added here.</p>') + (n === 'Birthday Voting' ? '<div class="panel"><h2>Voting platforms</h2><p>FanPlus · Podoal · Other voting apps</p><p>Schedule and instructions pending confirmation.</p></div>' : '') + link('#/mailbox', 'Request a Tutorial') } else if (v === 'help') { h = heading('Help Center') + ['Where should I start?|Start with Phase 01 or explore by platform.', 'Do I need to follow every phase?|No. Choose the guides relevant to you.', 'How can I request a tutorial?|Use Journey Mailbox once the form is connected.', 'Who can see my feedback?|Only authorized admins should have access to form responses.'].map(s => { let [q, r] = s.split('|'); return `<details><summary>${q}</summary><p>${r}</p></details>` }).join('') + link('#/mailbox', 'Journey Mailbox') } else if (v === 'mailbox') { h = heading('Journey Mailbox', 'Questions, suggestions and tutorial requests.') + (CONFIG.formUrl ? link(CONFIG.formUrl, 'Open Feedback Form') : '<div class="panel">Feedback form is not connected yet. No messages are collected by this demo.</div>') } else if (v === 'downloads') { h = heading('Download Center', 'Verified download links will be added here.') + grid(['Android', 'iOS', 'Windows'].map((n, i) => card(n, 'View planned download guide', '#/section/0/0', i))) } else if (v === 'soundtrack') { h = heading('Journey Soundtrack', 'Listen while exploring the map.') + link('https://music.youtube.com/watch?v=a0C3BEaq2hg', 'Listen to Lucid on YouTube Music') } else if (v === 'search') { h = heading('Search the Map') + '<label>Search guides and destinations<input id="query" type="search" placeholder="WeChat, birthday, QQ Music…"></label><div id="results"></div>' } else { h = heading('Destination not found') + link('#/', 'Return Home') } app.innerHTML = h; document.title = (app.querySelector('h1')?.textContent || 'CHENLE MAP') + ' | CHENLE MAP'; if (v === 'search') { let q = document.querySelector('#query'); let results = [...all(), ...CATEGORIES.flatMap(c => c[1].map(n => ({ title: n, topics: [], url: '#/destination/' + encodeURIComponent(n) })))]; let update = () => { let r = results.filter(s => (s.title + ' ' + s.topics.join(' ')).toLowerCase().includes(q.value.toLowerCase())); document.querySelector('#results').innerHTML = r.length ? grid(r.map((s, i) => card(s.title, s.topics.join(' '), s.url, i))) : '<p>No matching guides.</p>' }; q.oninput = update; update() } window.scrollTo(0, 0) } window.addEventListener('hashchange', render); render();
+        const app = document.querySelector('#app'); const colors = ['#D9ECF8', '#E0EDAD', '#F5DDC7', '#A6D4ED']; const esc = x => String(x ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); const link = (url, label, cls = 'btn') => `<a class="${cls}" href="${esc(url)}">${esc(label)}</a>`; const card = (title, desc, url, i = 0, num = '') => `<a class="card" style="background:${colors[i % 4]}" href="${esc(url)}">${num ? `<span class="num">${esc(num)}</span>` : ''}<h3>${esc(title)}</h3><p>${esc(desc)}</p><strong>Explore →</strong></a>`; const grid = x => `<div class="grid">${x.join('')}</div>`; const phaseCards = () => grid(PHASES.map((p, i) => card(p[0], p[1], `#/phase/${i}`, i, '0' + (i + 1)))); const catCards = () => grid(CATEGORIES.map((c, i) => card(c[0], 'Find guides and resources.', `#/category/${i}`, i))); const sectionCards = (p) => grid(PHASES[p][2].map((s, i) => card(s[0], s[1].join(' · '), `#/section/${p}/${i}`, i))); const all = () => PHASES.flatMap((p, i) => p[2].map((s, j) => ({ title: s[0], topics: s[1], url: `#/section/${i}/${j}`, p: i, j })));
+        const crumb = (...items) => `
+    <nav class="crumb" aria-label="Breadcrumb">
+        <a href="#/" class="crumb-home">
+            <svg xmlns="http://www.w3.org/2000/svg"
+                width="16" height="16" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="m3 10 9-7 9 7v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                <path d="M9 21v-8h6v8"/>
+            </svg>
+            <span>Home</span>
+        </a>
+        <svg class="crumb-chevron"
+            xmlns="http://www.w3.org/2000/svg"
+            width="14" height="14" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="m9 18 6-6-6-6"/>
+        </svg>
+        ${items.map((item, i) => `
+    ${i > 0 ? `
+        <svg class="crumb-chevron"
+            width="14" height="14"
+            viewBox="0 0 24 24"
+            fill="none" stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true">
+            <path d="m9 18 6-6-6-6"/>
+        </svg>
+    ` : ''}
+    <span class="crumb-path"
+        ${i === items.length - 1
+                ? 'aria-current="page"'
+                : ''}>
+        ${item}
+    </span>
+`).join('')}
+    </nav>
+`;
+        const heading = (t, d = '') => `<h1>${esc(t)}</h1><p class="muted">${esc(d)}</p>`; const pending = () => '<p class="tag">Planned · Content not yet published</p>'; const route = () => `<svg class="route" viewBox="0 0 600 100" role="img" aria-label="Five journey checkpoints"><path d="M50 65 Q110 0 175 45 T300 65 T425 45 T550 65" fill="none" stroke="#285371" stroke-dasharray="5 6" stroke-width="2"/>${[50, 175, 300, 425, 550].map((x, i) => `<a href="#/phase/${i}"><circle cx="${x}" cy="${i % 2 ? 45 : 65}" r="22" fill="${colors[i % 4]}" stroke="#285371"/><text x="${x}" y="${i % 2 ? 50 : 70}" text-anchor="middle" fill="#285371" font-size="14">0${i + 1}</text></a>`).join('')}</svg>`;
+        function render() {
+            const [v, a, b] = (location.hash.slice(2) || '').split('/'); let h = ''; if (!v) { h = `<div class="hero"><span class="eyebrow">ONE MAP, MANY DESTINATIONS</span><h1>Your Journey<br>Starts Here.</h1><p>Every little step makes a difference. Explore, learn and support Chenle together.</p>${link('#/phase/0', 'Start Your Journey')}${link('#/explore', 'Explore the Map', 'btn secondary')}</div><section><h2>Five Phases, One Journey.</h2>${route()}${phaseCards()}</section><section><h2>Choose Your Destination</h2>${catCards()}</section><section><h2>What's Happening Now?</h2>${card('Birthday Voting', 'Campaign hub · dates to be confirmed', '#/destination/Birthday%20Voting', 2)}</section><section><h2>Guide Previews</h2>${grid(all().slice(0, 3).map((s, i) => card(s.title, 'Planned guide', s.url, i)))}</section><section class="panel"><h2>Lost along the way?</h2>${link('#/mailbox', 'Journey Mailbox')}${link('#/soundtrack', 'Journey Soundtrack', 'btn secondary')}</section>` } else if (v === 'series') { h = heading('Guide Series', 'Five phases, one journey.') + route() + phaseCards() } else if (v === 'phase' && PHASES[a]) {
+                let p = PHASES[a]; h = crumb(
+                    '<a href="#/series">Guide Series</a>',
+                    'Phase 0' + (+a + 1)
+                ) + heading('Phase 0' + (+a + 1) + ' — ' + p[0], p[1]) +
+                    sectionCards(+a) + `
+    <div class="phase-navigation">
+
+        <div class="phase-back">
+            <a href="#/series">
+                Back to Guide Series
+            </a>
+        </div>
+
+        <div class="phase-controls">
+
+            <div class="phase-previous">
+                ${+a > 0
+                        ? link(
+                            '#/phase/' + (+a - 1),
+                            '← Previous Phase',
+                            'btn secondary'
+                        )
+                        : ''}
+            </div>
+
+            <div class="phase-next">
+                ${+a < PHASES.length - 1
+                        ? link(
+                            '#/phase/' + (+a + 1),
+                            'Next Phase →'
+                        )
+                        : ''}
+            </div>
+
+        </div>
+
+        <p class="phase-progress">
+            Phase ${String(+a + 1).padStart(2, '0')}
+            of ${String(PHASES.length).padStart(2, '0')}
+        </p>
+
+    </div>
+`
+
+            } else if (v === 'section' && PHASES[a]?.[2]?.[b]) {
+                let s = PHASES[a][2][b], key = a + '-' + b, data = GUIDES[key]; h = crumb(
+                    `<a href="#/series">Guide Series</a>`,
+                    `<a href="#/phase/${a}">Phase 0${+a + 1}</a>`,
+                    esc(s[0])
+                ) + heading(s[0]) + (!data ? pending() : '') + s[1].map((t, i) => `<details open><summary>${esc(t)}</summary><div class="slides">${data?.[i]?.length ? data[i].map(src => `<img src="${esc(src)}" alt="${esc(t)} tutorial slide" loading="lazy">`).join('') : '<p>Guide materials will be added here.</p>'}</div></details>`).join('') + link('#/mailbox', 'Report an Issue', 'btn secondary') + (+b > 0 ? link(`#/section/${a}/${+b - 1}`, '← Previous', 'btn secondary') : '') + (+b < PHASES[a][2].length - 1 ? link(`#/section/${a}/${+b + 1}`, 'Next Section →') : '')
+            } else if (v === 'explore') { h = heading('Explore the Map', 'Choose a destination.') + catCards() + link('#/downloads', 'Download Center') } else if (v === 'category' && CATEGORIES[a]) { let c = CATEGORIES[a]; h = heading(c[0]) + grid(c[1].map((n, i) => card(n, 'Explore resources', `#/destination/${encodeURIComponent(n)}`, i))) } else if (v === 'destination') { let n = decodeURIComponent(a || ''); let matches = (DESTINATIONS[n] || []).map(([p, j]) => ({ title: PHASES[p][2][j][0], url: `#/section/${p}/${j}` })); h = heading(n) + (matches.length ? grid(matches.map((s, i) => card(s.title, 'Guide series', s.url, i))) : pending() + '<p>New resources will be added here.</p>') + (n === 'Birthday Voting' ? '<div class="panel"><h2>Voting platforms</h2><p>FanPlus · Podoal · Other voting apps</p><p>Schedule and instructions pending confirmation.</p></div>' : '') + link('#/mailbox', 'Request a Tutorial') } else if (v === 'help') { h = heading('Help Center') + ['Where should I start?|Start with Phase 01 or explore by platform.', 'Do I need to follow every phase?|No. Choose the guides relevant to you.', 'How can I request a tutorial?|Use Journey Mailbox once the form is connected.', 'Who can see my feedback?|Only authorized admins should have access to form responses.'].map(s => { let [q, r] = s.split('|'); return `<details><summary>${q}</summary><p>${r}</p></details>` }).join('') + link('#/mailbox', 'Journey Mailbox') } else if (v === 'mailbox') { h = heading('Journey Mailbox', 'Questions, suggestions and tutorial requests.') + (CONFIG.formUrl ? link(CONFIG.formUrl, 'Open Feedback Form') : '<div class="panel">Feedback form is not connected yet. No messages are collected by this demo.</div>') } else if (v === 'downloads') { h = heading('Download Center', 'Verified download links will be added here.') + grid(['Android', 'iOS', 'Windows'].map((n, i) => card(n, 'View planned download guide', '#/section/0/0', i))) } else if (v === 'soundtrack') { h = heading('Journey Soundtrack', 'Listen while exploring the map.') + link('https://music.youtube.com/watch?v=a0C3BEaq2hg', 'Listen to Lucid on YouTube Music') } else if (v === 'search') { h = heading('Search the Map') + '<label>Search guides and destinations<input id="query" type="search" placeholder="WeChat, birthday, QQ Music…"></label><div id="results"></div>' } else { h = heading('Destination not found') + link('#/', 'Return Home') } app.innerHTML = h; document.title = (app.querySelector('h1')?.textContent || 'CHENLE MAP') + ' | CHENLE MAP'; if (v === 'search') { let q = document.querySelector('#query'); let results = [...all(), ...CATEGORIES.flatMap(c => c[1].map(n => ({ title: n, topics: [], url: '#/destination/' + encodeURIComponent(n) })))]; let update = () => { let r = results.filter(s => (s.title + ' ' + s.topics.join(' ')).toLowerCase().includes(q.value.toLowerCase())); document.querySelector('#results').innerHTML = r.length ? grid(r.map((s, i) => card(s.title, s.topics.join(' '), s.url, i))) : '<p>No matching guides.</p>' }; q.oninput = update; update() } window.scrollTo(0, 0)
+        } window.addEventListener('hashchange', render); render();
     </script>
+    <script src="js/navigation.js"></script>
 </body>
-
-<script>
-    const navGroups = document.querySelectorAll('.nav-group');
-
-    function closeNavGroups() {
-        navGroups.forEach(group => {
-            group.open = false;
-        });
-    }
-
-    navGroups.forEach(group => {
-        group.addEventListener('toggle', () => {
-            if (group.open) {
-                navGroups.forEach(other => {
-                    if (other !== group) {
-                        other.open = false;
-                    }
-                });
-            }
-        });
-    });
-
-    document.addEventListener('click', event => {
-        if (!event.target.closest('.nav-group') ||
-            event.target.closest('.nav-dropdown a')) {
-            closeNavGroups();
-        }
-    });
-
-    document.addEventListener('keydown', event => {
-        if (event.key === 'Escape') {
-            const opened = document.querySelector('.nav-group[open]');
-            closeNavGroups();
-            opened?.querySelector('summary')?.focus();
-        }
-    });
-</script>
-
 
 </html>
